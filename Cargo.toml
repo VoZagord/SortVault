@@ -1,0 +1,25 @@
+[package]
+name = "sortvault"
+version = "2.0.0"
+edition = "2021"
+description = "SortVault — розумний GUI-сортувальник файлів із деревом каталогів та замками захисту"
+
+[[bin]]
+name = "SortVault"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+walkdir = "2.5"
+eframe = "0.29"
+rfd = "0.15"
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[build-dependencies]
+winres = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
