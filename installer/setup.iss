@@ -2,7 +2,7 @@
 ; Compile with: ISCC.exe installer\setup.iss
 
 #define MyAppName "SortVault"
-#define MyAppVersion "2.0.0"
+#define MyAppVersion "1.0.0"
 #define MyAppPublisher "Volodymyr"
 #define MyAppExeName "SortVault.exe"
 

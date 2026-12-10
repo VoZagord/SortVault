@@ -1,6 +1,6 @@
 [package]
 name = "sortvault"
-version = "2.0.0"
+version = "1.0.0"
 edition = "2021"
 description = "SortVault — розумний GUI-сортувальник файлів із деревом каталогів та замками захисту"
 
