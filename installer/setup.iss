@@ -3,7 +3,7 @@
 
 #define MyAppName "SortVault"
 #define MyAppVersion "1.0.0"
-#define MyAppPublisher "Volodymyr"
+#define MyAppPublisher "SortVault"
 #define MyAppExeName "SortVault.exe"
 
 [Setup]
