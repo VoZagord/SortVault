@@ -101,3 +101,15 @@ begin
   end;
   Result := Pos(';' + UpperCase(Param) + ';', ';' + UpperCase(OrigPath) + ';') = 0;
 end;
+
+procedure CurStepChanged(CurStep: TSetupStep);
+var
+  AppDataDir: string;
+begin
+  if CurStep = ssPostInstall then
+  begin
+    AppDataDir := ExpandConstant('{userappdata}\SortVault');
+    ForceDirectories(AppDataDir);
+    SaveStringToFile(AppDataDir + '\installer_lang.txt', ActiveLanguage, False);
+  end;
+end;

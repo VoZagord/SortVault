@@ -23,6 +23,16 @@ impl Language {
             Language::Zh => "中文",
         }
     }
+
+    pub fn from_installer_code(code: &str) -> Option<Self> {
+        match code.trim().to_ascii_lowercase().as_str() {
+            "ukrainian" | "uk" | "ua" => Some(Self::Uk),
+            "russian" | "ru" => Some(Self::Ru),
+            "english" | "en" => Some(Self::En),
+            "chinese" | "zh" => Some(Self::Zh),
+            _ => None,
+        }
+    }
 }
 
 pub fn tr(lang: Language, key: &str) -> &'static str {

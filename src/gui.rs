@@ -846,37 +846,44 @@ impl eframe::App for FileSorterApp {
                         changed = true;
                     }
 
-                    ui.horizontal(|ui| {
-                        ui.label(tr(lang, "conflicts_label"));
-                        let current_label = match self.config.conflict_policy {
-                            ConflictPolicy::Skip => tr(lang, "conflict_skip"),
-                            _ => tr(lang, "conflict_rename"),
-                        };
-                        egui::ComboBox::from_id_salt("conflict_combo")
-                            .selected_text(current_label)
-                            .show_ui(ui, |ui| {
-                                if ui
-                                    .selectable_value(
-                                        &mut self.config.conflict_policy,
-                                        ConflictPolicy::RenameWithSuffix,
-                                        tr(lang, "conflict_rename"),
-                                    )
-                                    .changed()
-                                {
-                                    changed = true;
-                                }
-                                if ui
-                                    .selectable_value(
-                                        &mut self.config.conflict_policy,
-                                        ConflictPolicy::Skip,
-                                        tr(lang, "conflict_skip"),
-                                    )
-                                    .changed()
-                                {
-                                    changed = true;
-                                }
-                            });
-                    });
+                    let row_h = (ui.text_style_height(&egui::TextStyle::Button)
+                        + ui.spacing().button_padding.y * 2.0)
+                        .max(ui.spacing().interact_size.y);
+                    ui.allocate_ui_with_layout(
+                        egui::vec2(ui.available_width(), row_h),
+                        egui::Layout::left_to_right(egui::Align::Center),
+                        |ui| {
+                            ui.label(tr(lang, "conflicts_label"));
+                            let current_label = match self.config.conflict_policy {
+                                ConflictPolicy::Skip => tr(lang, "conflict_skip"),
+                                _ => tr(lang, "conflict_rename"),
+                            };
+                            egui::ComboBox::from_id_salt("conflict_combo")
+                                .selected_text(current_label)
+                                .show_ui(ui, |ui| {
+                                    if ui
+                                        .selectable_value(
+                                            &mut self.config.conflict_policy,
+                                            ConflictPolicy::RenameWithSuffix,
+                                            tr(lang, "conflict_rename"),
+                                        )
+                                        .changed()
+                                    {
+                                        changed = true;
+                                    }
+                                    if ui
+                                        .selectable_value(
+                                            &mut self.config.conflict_policy,
+                                            ConflictPolicy::Skip,
+                                            tr(lang, "conflict_skip"),
+                                        )
+                                        .changed()
+                                    {
+                                        changed = true;
+                                    }
+                                });
+                        },
+                    );
 
                     if changed {
                         self.save_config();

@@ -208,13 +208,24 @@ impl AppConfig {
 
     pub fn load() -> Result<Self> {
         let path = Self::config_file_path();
-        if !path.exists() {
+        let mut cfg = if !path.exists() {
             let cfg = Self::default();
             let _ = cfg.save();
-            return Ok(cfg);
+            cfg
+        } else {
+            let content = fs::read_to_string(&path)?;
+            serde_json::from_str(&content)?
+        };
+
+        let installer_lang_path = path.with_file_name("installer_lang.txt");
+        if let Ok(lang_raw) = fs::read_to_string(&installer_lang_path) {
+            if let Some(lang) = Language::from_installer_code(&lang_raw) {
+                cfg.language = lang;
+                let _ = cfg.save();
+            }
+            let _ = fs::remove_file(&installer_lang_path);
         }
-        let content = fs::read_to_string(&path)?;
-        let cfg: AppConfig = serde_json::from_str(&content)?;
+
         Ok(cfg)
     }
 
